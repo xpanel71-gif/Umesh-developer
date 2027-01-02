@@ -9,6 +9,7 @@ DATA_DIR.mkdir(exist_ok=True)
 MESSAGES_FILE = DATA_DIR / "messages.json"
 
 app = Flask(__name__, static_folder="static", static_url_path="/static")
+app.config["JSON_AS_ASCII"] = False
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024  # 32 KB request limit
 
 @app.get("/")
